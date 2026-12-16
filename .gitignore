@@ -1,3 +1,14 @@
+/theme/
+/brand/
+/styles/beeson-*
+/.agents/skills/
+/.theme-staging/
 .session/
 .slides-sync/
+check/
+/slides.pdf
+*.pptx
 .DS_Store
+.*.tmp
+__pycache__/
+/media/token-usage.png

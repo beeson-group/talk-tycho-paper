@@ -1,0 +1,2 @@
+* text=auto eol=lf
+run-windows.cmd text eol=crlf

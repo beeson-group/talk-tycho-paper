@@ -1,0 +1,10 @@
+{
+  "private": true,
+  "scripts": {
+    "check": "node fetch-theme.mjs && node theme/scripts/check.mjs",
+    "pdf": "node fetch-theme.mjs && node theme/scripts/export-pdf.mjs",
+    "pptx": "node fetch-theme.mjs && node theme/scripts/export-pptx.mjs",
+    "tex": "node fetch-theme.mjs && node theme/scripts/tex.mjs",
+    "edit": "node fetch-theme.mjs && node theme/edit.mjs"
+  }
+}
