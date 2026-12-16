@@ -1,0 +1,58 @@
+\definecolor{rt}{HTML}{009E73}%
+\definecolor{rt2}{HTML}{00563F}%
+\begin{tikzpicture}[
+    reset cm,
+    color=ink,
+    x=1pt, y=1pt,
+    pbox/.style={draw=accent, left color=accent!7!bg, right color=data1!26!bg, line width=0.5556pt, rounded corners=2pt,
+                 minimum height=30pt, text width=144pt, inner sep=3pt, align=center},
+    rbox/.style={draw=rt, left color=rt!7!bg, right color=rt2!26!bg, line width=0.5556pt, rounded corners=2pt,
+                 minimum height=30pt, text width=160pt, inner sep=3pt, align=center},
+    output/.style={draw=subtle, fill=bg, line width=0.5556pt, rounded corners=2pt,
+                   minimum height=17pt, minimum width=102pt, inner sep=2pt, align=center},
+    plane/.style={draw=accent!60!bg, top color=accent!5!bg, bottom color=data1!8!bg, line width=0.5556pt, dashed, rounded corners=5pt},
+    rlane/.style={draw=rt!60!bg, top color=rt!5!bg, bottom color=rt2!8!bg, line width=0.5556pt, dashed, rounded corners=5pt},
+    heading/.style={anchor=base, align=center, text=#1, font=\bfseries},
+    flow/.style={->, >=stealth, line width=0.8333pt, draw=subtle},
+    both/.style={<->, >=stealth, line width=0.8333pt, draw=subtle},
+    link/.style={line width=0.8333pt, draw=subtle},
+    note/.style={font=\footnotesize, text=subtle, align=center},
+    sub/.style={font=\footnotesize},
+  ]
+  % pytycho
+  \filldraw[plane] (0,0) rectangle (168,-160);
+  \node[heading=accent] at (84,10) {Python (\texttt{pytycho})};
+  \node[pbox] (scene) at (84,-24) {Scene definition\\[-1pt]{\footnotesize Trajectories, reference frames,}\\[-2pt]{\footnotesize panels, and controls}};
+  \node[pbox] (export) at (84,-78) {HTML export\\[-1pt]{\footnotesize Optional trajectory thinning}\\[-2pt]{\footnotesize and data compression}};
+  \node[pbox] (catalog) at (84,-136) {Orbit catalog\\[-1pt]{\footnotesize Retrieve, visualize, and}\\[-2pt]{\footnotesize contribute periodic orbits}};
+  \draw[flow] (scene) -- (export);
+
+  % files
+  \node[output, draw=subtle, dashed, minimum width=96pt, font=\small] (mem) at (234,-20) {Data computed\\[-1pt]in the browser};
+  \node[output, minimum width=80pt] (tyo) at (234,-136) {object \texttt{.tyo}};
+  \draw[draw=subtle, line width=0.5556pt, rounded corners=3pt, fill=subtle!10!bg] (186,-44) rectangle (282,-118);
+  \node[fill=bg, draw=subtle, line width=0.5556pt, rounded corners=2pt, inner sep=2pt, font=\small] at (234,-44) {page \texttt{.html}};
+  \node[output, minimum width=80pt] (tys) at (234,-62) {scene \texttt{.tys}};
+  \node[output, minimum width=80pt] (tyd) at (234,-83) {data \texttt{.tyd}};
+  \node[output, minimum width=80pt, draw=rt, left color=rt!7!bg, right color=rt2!26!bg] (js) at (234,-104) {\texttt{tycho.js}};
+  \draw[flow] (export.east) -- (186,-78);
+  \draw[both] (catalog.east) -- (catalog.east -| tyo.west);
+
+  % @beeson-group/tycho
+  \filldraw[rlane] (300,0) rectangle (504,-160);
+  \node[heading=rt] at (392,10) {Browser (\texttt{tycho.js})};
+  \node[rbox] (reader) at (392,-24) {Data loading\\[-1pt]{\footnotesize Check the scene and load}\\[-2pt]{\footnotesize the numerical arrays}};
+  \node[rbox] (eval) at (392,-78) {Motion calculation\\[-1pt]{\footnotesize Coordinate transformations}\\[-2pt]{\footnotesize and interpolation}};
+  \node[rbox] (elements) at (392,-136) {Interactive visualization\\[-1pt]{\footnotesize Plots, animations, and controls}};
+  \draw[flow] (reader) -- (eval);
+  \draw[flow] (eval) -- (elements);
+  \draw[flow] (elements.east) -- (484,-136) -- node[note, rotate=90, below] {User interaction} (484,-78) -- (eval.east);
+  \draw[flow] (mem.east) -- (mem.east -| reader.west);
+  \draw[flow] (282,-83) -- (292,-83) |- (reader.west |- 0,-34);
+  \draw[flow] (elements.west) -- node[note, below, pos=0.63] {save} (tyo.east);
+
+  % contract
+  \node[output] (spec) at (238,-178) {Shared scene validation rules};
+  \draw[flow, dashed] (spec.west) -- (84,-178) -- (84,-160);
+  \draw[flow, dashed] (spec.east) -- (399,-178) -- (399,-160);
+\end{tikzpicture}

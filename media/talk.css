@@ -1,0 +1,166 @@
+/* the layouts of the slides ported from the talk Machine Learning for Spacecraft Trajectory Generation, from its
+   talk.css: "Three-Body Dynamical Structures: CR3BP" and "Motivation: nonlinear stability of CRBP equilibria" */
+
+/* a step inside a list item, as the triangular equilibria of the CR3BP slide, keeps its item bright while it
+   is the current step, since a dimmed item would dim the step as well */
+.reveal .slides section:not([data-complete]) .fragment.visible:not(.current-fragment):has(.current-fragment) { opacity: 1; }
+
+/* the tone dark yellow of the ML talk, with a value for each mode as the tones of theme/beeson.css. it is
+   taken by the forced stages of media/cr3bp-frame.js and by a band of the plot of mu on the stability slide */
+:root, html[data-theme="dark"] { --yellow: #e0b01c; }
+html[data-theme="light"] { --yellow: #8f6a00; }
+.reveal .tone-yellow { color: var(--yellow); }
+
+/* the stability slide, ported from the normal-forms talk with the class nf, and its layout from the inline style of
+   that deck */
+.reveal .slides section.nf .plot.bare :is(.plot-bar, .plot-tabs) { display: none; }
+.reveal .slides section.nf .plot .grid { opacity: 0.12; }
+.reveal .slides section.stab-slide > h2 { margin: 0 0 26px; max-width: 1400px; }
+.reveal .slides section.stab-slide .plot.bare .plot-bar,
+  .reveal .slides section.stab-slide .plot.bare .plot-tabs { display: none; }
+.reveal .slides section.stab-slide table.stab-tbl {
+  width: 1180px;
+  max-width: 1180px;
+  margin: 0;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 27px;
+  line-height: 1.26;
+  background: transparent;
+  border-top: 0;
+  border-bottom: 0;
+  --closing-rule: transparent;
+}
+.reveal .slides section.stab-slide table.stab-tbl th {
+  padding: 4px 14px 8px 8px;
+  font-size: 22px;
+  font-style: italic;
+  color: var(--subtle);
+  vertical-align: bottom;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 300ms ease-out, opacity 400ms ease-out;
+}
+.reveal .slides section.stab-slide table.stab-tbl th.grp-head {
+  text-align: center;
+  font-style: normal;
+  font-size: 20px;
+  color: var(--muted);
+  padding: 0 8px 4px;
+  border-bottom: 1px solid var(--line);
+}
+.reveal .slides section.stab-slide table.stab-tbl th.col-spec,
+  .reveal .slides section.stab-slide table.stab-tbl th.col-vert {
+  text-align: center;
+}
+.reveal .slides section.stab-slide table.stab-tbl td {
+  padding: 8px 14px 8px 8px;
+  vertical-align: middle;
+  border-bottom: 1px solid var(--line);
+  transition: border-color 300ms ease-out, background-color 300ms ease-out, opacity 400ms ease-out;
+}
+.reveal .slides section.stab-slide table.stab-tbl tbody tr:last-child td {
+  border-bottom-color: transparent;
+}
+.reveal .slides section.stab-slide table.stab-tbl tr.fragment:not(.visible) td {
+  border-color: transparent !important;
+  background: transparent !important;
+}
+.reveal .slides section.stab-slide table.stab-tbl th.fragment:not(.visible) {
+  border-color: transparent !important;
+}
+.reveal .slides section.stab-slide table.stab-tbl td.col-planar:has(> .cell-step.fragment:not(.visible)),
+  .reveal .slides section.stab-slide table.stab-tbl td.col-spatial:has(> .cell-step.fragment:not(.visible)) {
+  border-bottom-color: transparent !important;
+}
+.reveal .slides section.stab-slide table.stab-tbl .sub-val {
+  display: block;
+  font-size: 20px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+.reveal .slides section.stab-slide table.stab-tbl th.col-vert {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.reveal .slides section.stab-slide table.stab-tbl td.col-vert {
+  text-align: center;
+  padding-left: 10px;
+  padding-right: 10px;
+}
+.reveal .slides section.stab-slide table.stab-tbl td.col-spec {
+  padding: 4px 10px;
+  text-align: center;
+}
+.reveal .slides section.stab-slide .mini-spec {
+  width: 104px;
+  height: 74px;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.reveal .slides section.stab-slide .open-badge {
+  display: inline-block;
+  padding: 1px 10px 2px;
+  border-radius: 5px;
+  color: var(--yellow);
+  border: 1.5px solid var(--yellow);
+  background: color-mix(in srgb, var(--yellow) 16%, transparent);
+  font-weight: 500;
+}
+.reveal .slides section.stab-slide .ps-box {
+  position: absolute;
+  left: 1326px;
+  top: 194px;
+  width: 474px;
+  height: 468px;
+  font-size: 24px;
+}
+.reveal .slides section.stab-slide .mu-box {
+  position: absolute;
+  left: 120px;
+  top: 670px;
+  width: 1680px;
+  height: 280px;
+  font-size: 22px;
+}
+.reveal .slides section.stab-slide .mu-box .band-sub { font-size: 18px; }
+.reveal .slides section.stab-slide .mu-box .mu-num { font-size: 17px; }
+.reveal .slides section.stab-slide .mu-box .micro-lbl { font-size: 15px; }
+.reveal .slides section.stab-slide .mu-box .em-lbl { font-size: 23px; font-weight: 500; }
+.reveal .slides section.stab-slide .takeaway {
+  position: absolute;
+  right: 235px;
+  bottom: 44px;
+  font-size: 24px;
+  font-style: italic;
+  color: var(--subtle);
+  margin: 0;
+}
+.reveal .slides section.stab-slide > .refs {
+  font-size: 14.5px;
+  max-width: 1115px;
+  column-gap: 12px;
+  bottom: 48px;
+}
+.reveal .slides section.stab-slide .band-note {
+  position: absolute;
+  height: 1em;
+  margin: 0;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translate(-50%, -50%);
+}
+.reveal .slides section.stab-slide .band-note.b1 { left: 395px; }
+.reveal .slides section.stab-slide .band-note.b2 { left: 825px; }
+.reveal .slides section.stab-slide .band-note.b3 { left: 1166px; }
+.reveal .slides section.stab-slide .band-note.b4 { left: 1441px; }
+.reveal .slides section.stab-slide .band-note.quasi { top: 699px; font-size: 18px; }
+.reveal .slides section.stab-slide .band-note.formal { top: 749px; font-size: 22px; }
+.reveal .slides section.stab-slide p.band-note.fragment.visible { opacity: 1; }
+.reveal .slides section.stab-slide:has(> .takeaway.current-fragment) table.stab-tbl :is(tr, th, .cell-step, .sub-val).fragment.visible { opacity: 1; }
+.reveal .slides section.stab-slide:has(> .takeaway.current-fragment) table.stab-tbl :is(th, td):not(.col-planar, .col-spatial) { opacity: 0.45; }
+
+/* the diagram of media/cr3bp-frame.js at data-scale 1.5 on the slide Motivation, right of its text column, in the
+   place of the figure of Rosengren et al. that replaces it */
+.reveal .slides section .figure-box.cr3bp-frame.cr3bp-big { left: 740px; top: 120px; width: 1100px; height: 860px; }

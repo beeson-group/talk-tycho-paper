@@ -1,0 +1,136 @@
+% the group's tool chain: pydylan with the DyLAN layers, a machine-learning branch below it, TyCHO
+% from pytycho up through the data and scene containers to the tycho runtime, tycho.talk with its
+% outputs, and tycho.observer below it. the parts ac, dc, d, ml, tycho, inputs, talk, outputs,
+% observer, and focus are the steps, in this order. coordinates are in pt, and the bottom right is
+% left empty for the QR code of the slide. reset cm keeps the coordinates from being scaled to the
+% box, since the boxes are sized by their text: a figure that does not fit its box is then shown
+% smaller as a whole
+\begin{tikzpicture}[
+    reset cm,
+    x=1pt, y=1pt,
+    box/.style={draw=#1, fill=#1!14!bg, line width=0.5556pt, rounded corners=2pt,
+                minimum height=18pt, inner sep=3pt},
+    output/.style={draw=subtle, fill=bg, line width=0.5556pt, rounded corners=2pt,
+                   minimum height=18pt, minimum width=40pt, inner sep=3pt},
+    group/.style={draw=#1!70!bg, fill=#1!7!bg, line width=0.5556pt, rounded corners=3pt},
+    lane/.style={draw=#1!60!bg, fill=#1!3!bg, line width=0.5556pt, dashed, rounded corners=5pt},
+    grouptitle/.style={font=\small\bfseries, text=#1, anchor=north},
+    heading/.style={anchor=base, align=center, text=#1, font=\bfseries},
+    flow/.style={->, >=stealth, line width=0.8333pt, draw=subtle},
+    link/.style={line width=0.8333pt, draw=subtle},
+    note/.style={font=\footnotesize, text=subtle, align=center},
+  ]
+
+  % the turbo colormap of the catalog page of TyCHO and its tints, with the colors darkened on the light background
+  \definecolor{T1}{HTML}{4662D7}\definecolor{T2}{HTML}{36AAF9}\definecolor{T3}{HTML}{1AE4B6}
+  \definecolor{T4}{HTML}{72FE5E}\definecolor{T5}{HTML}{C7EF34}\definecolor{T6}{HTML}{FABB39}
+  \definecolor{T7}{HTML}{F66B19}\definecolor{T8}{HTML}{CB2A04}
+  \csname ifbeeson@dark\endcsname\def\turbok{100}\def\turbot{16}\else\def\turbok{72}\def\turbot{14}\fi
+  \colorlet{k1}{T1!\turbok!black}\colorlet{t1}{T1!\turbot!bg}
+  \colorlet{k2}{T2!\turbok!black}\colorlet{t2}{T2!\turbot!bg}
+  \colorlet{k3}{T3!\turbok!black}\colorlet{t3}{T3!\turbot!bg}
+  \colorlet{k4}{T4!\turbok!black}\colorlet{t4}{T4!\turbot!bg}
+  \colorlet{k5}{T5!\turbok!black}\colorlet{t5}{T5!\turbot!bg}
+  \colorlet{k6}{T6!\turbok!black}\colorlet{t6}{T6!\turbot!bg}
+  \colorlet{k7}{T7!\turbok!black}\colorlet{t7}{T7!\turbot!bg}
+  \colorlet{k8}{T8!\turbok!black}\colorlet{t8}{T8!\turbot!bg}
+  \colorlet{turbo1}{k2}\colorlet{turbo2}{k4}\colorlet{turbo3}{k7}
+  \pgfdeclareverticalshading{turbo}{100bp}{color(0bp)=(k8); color(25bp)=(k8); color(32bp)=(k7);
+    color(39bp)=(k6); color(46bp)=(k5); color(54bp)=(k4); color(61bp)=(k3); color(68bp)=(k2);
+    color(75bp)=(k1); color(100bp)=(k1)}
+  \pgfdeclareverticalshading{turbotint}{100bp}{color(0bp)=(t8); color(25bp)=(t8); color(32bp)=(t7);
+    color(39bp)=(t6); color(46bp)=(t5); color(54bp)=(t4); color(61bp)=(t3); color(68bp)=(t2);
+    color(75bp)=(t1); color(100bp)=(t1)}
+
+  % pydylan: the DyLAN layers in C++, each a step of its own, and the Python layer
+  \begin{scope}
+    \filldraw[lane=blue] (0,0) rectangle (112,-130);
+    \node[heading=blue] at (56,16) {pydylan\\[-2pt]{\footnotesize\mdseries trajectory optimization}};
+    \filldraw[group=blue] (5,-7) rectangle (107,-95);
+    \node[grouptitle=blue] at (56,-8) {DyLAN};
+    \begin{scope}[part=ac]\node[box=blue, minimum width=92pt] at (56,-31) {AC: propagation};\end{scope}
+    \begin{scope}[part=dc]\node[box=blue, minimum width=92pt] at (56,-55) {DC: continuation};\end{scope}
+    \begin{scope}[part=d]\node[box=blue, minimum width=92pt] at (56,-79) {D: optimization};\end{scope}
+  \end{scope}
+
+  % the Python layer and the machine-learning branch, shown together: solutions train it, and it returns warm starts
+  \begin{scope}[part=ml]
+    \node[box=blue, minimum width=102pt] (python) at (56,-114) {Python: API, demos};
+    \node[box=data3, minimum width=102pt] (ml) at (56,-168) {machine learning};
+    \draw[flow] (36,-130) -- (36,-159);
+    \draw[flow] (76,-159) -- (76,-130);
+  \end{scope}
+
+  % TyCHO: pytycho writes the data and the scene, which the tycho runtime reads, from the bottom up.
+  % other optimization software and the agent skill, a later step, feed pytycho from below the lane
+  \begin{scope}[part=tycho]
+    \filldraw[lane=accent] (146,0) rectangle (288,-130);
+    \node[heading=accent] at (217,16) {TyCHO\\[-2pt]{\footnotesize\mdseries interactive visualizations}};
+    \node[box=accent, minimum width=126pt] (runtime) at (217,-16) {tycho runtime};
+    \node[box=accent, minimum width=56pt] (data) at (183,-65) {data \texttt{.tyd}};
+    \node[box=accent, minimum width=56pt] (scene) at (251,-65) {scene \texttt{.tys}};
+    \node[box=accent, minimum width=126pt] (pytycho) at (217,-114) {pytycho};
+    \draw[link] (pytycho.north) -- (217,-90);
+    \draw[flow] (217,-90) -| (data.south);
+    \draw[flow] (217,-90) -| (scene.south);
+    \draw[link] (data.north) |- (217,-40);
+    \draw[link] (scene.north) |- (217,-40);
+    \draw[flow] (217,-40) -- (runtime.south);
+    \draw[flow] (python.east) -- node[note, above, pos=0.47] {NumPy\\arrays} (pytycho.west);
+  \end{scope}
+  \begin{scope}[part=inputs]
+    \node[note, anchor=north] (other) at (178,-150) {alternative trajectory\\optimization software};
+    \draw[flow, dashed] (other.north) -- (178,-123);
+    \node[box=subtle, minimum width=56pt] (skill) at (258,-168) {agent skill};
+    \draw[flow, dashed] (skill.north) -- (258,-123);
+  \end{scope}
+
+  % tycho.talk: what a deck in the browser editor is made of, and the files it is exported as
+  \begin{scope}[part=talk]
+    \filldraw[lane=violet] (318,0) rectangle (428,-76);
+    \node[heading=violet] at (373,16) {tycho.talk\\[-2pt]{\footnotesize\mdseries HTML presentations}};
+
+    \node[box=violet, minimum width=100pt] at (373,-15) {\LaTeX{} equations};
+    \node[box=violet, minimum width=100pt] at (373,-38) {Ti\emph{k}Z figures};
+    \node[box=violet, minimum width=100pt] at (373,-61) {PowerPoint UI};
+    \draw[flow] (runtime.east) -- node[note, above, pos=0.6, font=\footnotesize\ttfamily] {HTML\\file} (318,-16);
+  \end{scope}
+
+  % the files a deck is exported as, a later step
+  \begin{scope}[part=outputs]
+    \node[output] (html) at (476,-61) {HTML};
+    \node[output] (pptx) at (476,-38) {PPTX};
+    \node[output] (pdf) at (476,-15) {PDF};
+    \draw[link] (428,-38) -- (448,-38);
+    \draw[link] (448,-61) -- (448,-15);
+    \draw[flow] (448,-61) -- (html.west);
+    \draw[flow] (448,-38) -- (pptx.west);
+    \draw[flow] (448,-15) -- (pdf.west);
+  \end{scope}
+
+  % tycho.observer: the tools of the site, in which the tycho runtime is run with DyLAN compiled to WebAssembly.
+  % the lane is shaded in the turbo colormap from blue at its top to red at its bottom. its dashed border is a
+  % shaded ring, with the gaps between the dashes painted over in the background color
+  \begin{scope}[part=observer]
+    \shade[shading=turbo, rounded corners=5pt] (318,-121) rectangle (428,-197);
+    \shade[shading=turbotint, rounded corners=4.44pt] (318.56,-121.56) rectangle (427.44,-196.44);
+    \draw[draw=bg, line width=1.4pt, rounded corners=5pt, dash pattern=on 3pt off 3pt, dash phase=3pt] (318,-121) rectangle (428,-197);
+    \node[heading=turbo1] at (373,-111) {tycho.observer\\[-2pt]{\footnotesize\mdseries frontend astrodynamics}};
+    \node[box=turbo1, minimum width=100pt] at (373,-136) {propagate};
+    \node[box=turbo2, minimum width=100pt] at (373,-159) {continue};
+    \node[box=turbo3, minimum width=100pt] at (373,-182) {optimize};
+    \draw[link] (102,-31) -- (129,-31);
+    \draw[link] (102,-55) -- (129,-55);
+    \draw[link] (102,-79) -- (129,-79);
+    \draw[link] (129,-79) -- (129,-16);
+    \draw[flow] (129,-16) -- (runtime.west);
+    \node[note, font=\footnotesize\ttfamily, anchor=south] at (129,-14) {WASM};
+    \draw[flow] (303,-16) |- (318,-159);
+  \end{scope}
+
+  % the last step: everything but tycho.observer is veiled, since the site of tycho.observer is shown next
+  \begin{scope}[part=focus]
+    \fill[bg, opacity=0.62, even odd rule] (current bounding box.north west) rectangle (current bounding box.south east)
+      [rounded corners=6pt] (312,-90) rectangle (434,-197);
+  \end{scope}
+\end{tikzpicture}
