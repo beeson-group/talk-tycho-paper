@@ -58,3 +58,26 @@ test('A turning group of the CR3BP diagram stays within its slide', async () => 
     await browser.close();
   }
 });
+
+// reveal.js does not lay out a slide far from the one shown, and such a slide has no size. a diagram
+// built then has the fallback size of its drawing, and its labels and its manifolds would be placed for
+// another size than the one of its box. the hash of a slide past the last one opens the last slide
+test('The CR3BP diagram has the size of its box after the deck is opened on a later slide', async () => {
+  const browser = await launch({ offline: true });
+  try {
+    const page = await browser.newPage({ width: 1920, height: 1080, motion: true });
+    await page.goto(deckUrl('index.html', '', '/999'));
+    await page.waitFor(deckSettled);
+    const slides = await page.evaluate(`[...document.querySelectorAll('.reveal .slides section')].filter((slide) => slide.querySelector('.cr3bp-frame')).map((slide) => Reveal.getIndices(slide))`);
+    assert.ok(slides.length > 0, 'a diagram was not found');
+    for (const { h, v } of slides) {
+      await page.evaluate(`Reveal.slide(${h}, ${v})`);
+      await new Promise((done) => setTimeout(done, 400));
+      const sizes = await page.evaluate(`[...Reveal.getCurrentSlide().querySelectorAll('.cr3bp-frame')].map((el) => ({ drawn: el.querySelector('.cr3bp-svg').getAttribute('viewBox'), box: '0 0 ' + el.offsetWidth + ' ' + el.offsetHeight }))`);
+      for (const { drawn, box } of sizes) assert.equal(drawn, box, `slide ${h + 1}: the drawing has the size ${drawn}, and its box ${box}`);
+    }
+    assert.deepEqual(page.errors, []);
+  } finally {
+    await browser.close();
+  }
+});

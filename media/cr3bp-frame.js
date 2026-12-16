@@ -397,6 +397,7 @@
 
     build() {
       const W = this.el.offsetWidth || 600, H = this.el.offsetHeight || 800;
+      this.sized = this.el.offsetWidth > 0;
       this.cx = W * CENTER[0];
       this.cy = H * CENTER[1];
       const svg = node('svg', { class: 'cr3bp-svg', viewBox: `0 0 ${W} ${H}`, 'aria-hidden': 'true' });
@@ -970,6 +971,12 @@
   const made = new WeakMap();
   const diagram = (el) => {
     let d = made.get(el);
+    // reveal.js does not lay out a slide far from the one shown, and a diagram made then has the fallback size
+    // of build. it is made again once its slide has a size
+    if (d && !d.sized && el.offsetWidth) {
+      d.stop();
+      d = null;
+    }
     if (!d) made.set(el, (d = new Diagram(el)));
     return d;
   };
