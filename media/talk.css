@@ -170,3 +170,7 @@ html[data-theme="light"] { --yellow: #8f6a00; }
 /* a listing with the class stepwise is shown group by group, as it is written: the lines after the lit group of
    a step are hidden until their own step, in place of the 35 percent of the theme for every line that is not lit */
 .reveal pre.stepwise code.hljs.has-highlights tr.highlight-line ~ tr:not(.highlight-line) { opacity: 0; }
+
+/* in theme/beeson.css the text column of a split slide has a dark background in both modes. in the light mode
+   it is given the colors of the page, since a black box beside a light screenshot looks out of place */
+html[data-theme="light"] { --text-column: var(--bg); --text-column-text: var(--text); --text-column-subtle: var(--subtle); }
