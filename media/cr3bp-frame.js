@@ -228,14 +228,17 @@
     return node('polygon', { points: `${x},${y} ${bx + nx},${by + ny} ${bx - nx},${by - ny}` }, parent);
   }
 
-  // a pair of axes through the origin, each with an arrowhead at its positive end
+  // a pair of axes through the origin, each with an arrowhead at its positive end. each axis is a group
+  // of its own, because a group is turned about the origin in render, and the bounding box of a group
+  // with both axes is a square, of which the corners leave the slide as it turns. Firefox then renders
+  // such a group through a clip mask at every frame, at a cost that grows with the pixels of the display
   function axes(parent, cls) {
-    const g = node('g', { class: cls }, parent);
-    node('line', { x1: -AXIS, y1: 0, x2: AXIS - 0.03, y2: 0 }, g);
-    node('line', { x1: 0, y1: -AXIS, x2: 0, y2: AXIS - 0.03 }, g);
-    head(g, AXIS, 0, 0);
-    head(g, 0, AXIS, Math.PI / 2);
-    return g;
+    return [[1, 0, 0], [0, 1, Math.PI / 2]].map(([ux, uy, a]) => {
+      const g = node('g', { class: cls }, parent);
+      node('line', { x1: -AXIS * ux, y1: -AXIS * uy, x2: (AXIS - 0.03) * ux, y2: (AXIS - 0.03) * uy }, g);
+      head(g, AXIS * ux, AXIS * uy, a);
+      return g;
+    });
   }
 
   // twice the least value over the momenta of minus the Hamiltonian of the planar CR3BP at (x, y),
@@ -670,42 +673,10 @@
       l.style.opacity = opacity.toFixed(3);
     }
 
-    spin(alpha) {
-      if (!this.rotor) {
-        const svg = this.root.ownerSVGElement;
-        this.rotor = svg.cloneNode(false);
-        Object.assign(this.rotor.style, {
-          position: 'absolute', inset: '0', willChange: 'transform',
-          transformOrigin: `${this.cx}px ${this.cy}px`,
-        });
-        const plane = this.root.cloneNode(false);
-        this.line.removeAttribute('transform');
-        this.rotatingAxes.removeAttribute('transform');
-        plane.append(this.g.rotating, this.g.masses);
-        this.rotor.append(plane);
-        svg.after(this.rotor);
-      }
-      this.rotor.style.transform = `rotate(${-alpha}rad)`;
-      this.place('m1', ...rot(alpha, -this.mu - 0.15, 0.1), 1);
-      this.place('m2', ...rot(alpha, 1 - this.mu + 0.12, 0.11), 1);
-      this.place('x', ...rot(alpha, AXIS + 0.09, 0), this.op.rotating);
-      this.place('y', ...rot(alpha, 0, AXIS + 0.09), this.op.rotating);
-    }
-
     render() {
       const mu = this.mu, op = this.op;
       const [psi] = this.psi();
       const alpha = this.phi - psi;
-      const steady = this.raf && this.view.kind === 'inertial' && this.stage <= STAGES.units &&
-        Math.abs(mu - this.muTarget()) < 1e-6 && Math.abs(this.zoom - 1) < 1e-6 && this.focus < 1e-6 &&
-        Object.keys(op).every(name => Math.abs(op[name] - this.opacityTarget(name)) < 0.0005);
-      if (this.rotor) {
-        if (steady) return this.spin(alpha);
-        this.g.coords.before(this.g.rotating);
-        this.g.body.after(this.g.masses);
-        this.rotor.remove();
-        this.rotor = null;
-      }
       // the view is scaled by s, in px per unit, and the barycenter is drawn at (ox, oy). as the view
       // zooms into the orbit, the point FOCUS is moved to the middle of the zone
       const s0 = this.unit * this.zoom, z = this.zoom * FOCUS_ZOOM ** this.focus, s = this.unit * z;
@@ -730,9 +701,9 @@
       this.el.style.maskImage = this.el.style.webkitMaskImage = lens;
       // the axes keep their length on the slide as the view zooms, hence the label x clears L2
       const k = 1 / z;
-      this.inertialAxes.setAttribute('transform', `rotate(${deg(-psi).toFixed(3)}) scale(${k.toFixed(4)})`);
+      for (const axis of this.inertialAxes) axis.setAttribute('transform', `rotate(${deg(-psi).toFixed(3)}) scale(${k.toFixed(4)})`);
       this.line.setAttribute('transform', `rotate(${deg(alpha).toFixed(3)})`);
-      this.rotatingAxes.setAttribute('transform', `rotate(${deg(alpha).toFixed(3)}) scale(${k.toFixed(4)})`);
+      for (const axis of this.rotatingAxes) axis.setAttribute('transform', `rotate(${deg(alpha).toFixed(3)}) scale(${k.toFixed(4)})`);
       for (const name of ['equilibria', 'triangular', 'hill']) this.g[name].setAttribute('transform', `rotate(${deg(alpha).toFixed(3)})`);
       if (this.structures) this.stageStructures(alpha, s);
       this.forcing(alpha);
@@ -781,7 +752,6 @@
       }
       this.place('m', b[0], b[1] + 0.1, op.body);
       if (this.manifolds) this.draw(alpha);
-      if (steady) this.spin(alpha);
     }
 
     // the libration points and Hill's region, with the view scaled by s. the labels and the crosses of

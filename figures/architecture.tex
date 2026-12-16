@@ -19,40 +19,74 @@
     note/.style={font=\footnotesize, text=subtle, align=center},
     sub/.style={font=\footnotesize},
   ]
+  % each part is a step of the slide. the parts are written in the order in which they are painted, which is
+  % not the order of the steps, since the frame of the page is behind its three files
   % pytycho
   \filldraw[plane] (0,0) rectangle (168,-160);
   \node[heading=accent] at (84,10) {Python (\texttt{pytycho})};
   \node[pbox] (scene) at (84,-24) {Scene definition\\[-1pt]{\footnotesize Trajectories, reference frames,}\\[-2pt]{\footnotesize panels, and controls}};
-  \node[pbox] (export) at (84,-78) {HTML export\\[-1pt]{\footnotesize Optional trajectory thinning}\\[-2pt]{\footnotesize and data compression}};
-  \node[pbox] (catalog) at (84,-136) {Orbit catalog\\[-1pt]{\footnotesize Retrieve, visualize, and}\\[-2pt]{\footnotesize contribute periodic orbits}};
-  \draw[flow] (scene) -- (export);
+  \begin{scope}[part=export]
+    \node[pbox] (export) at (84,-78) {HTML export\\[-1pt]{\footnotesize Optional trajectory thinning}\\[-2pt]{\footnotesize and data compression}};
+    \draw[flow] (scene) -- (export);
+  \end{scope}
+  \begin{scope}[part=catalog]
+    \node[pbox] (catalog) at (84,-136) {Orbit catalog\\[-1pt]{\footnotesize Retrieve, visualize, and}\\[-2pt]{\footnotesize contribute periodic orbits}};
+  \end{scope}
 
   % files
-  \node[output, draw=subtle, dashed, minimum width=96pt, font=\small] (mem) at (234,-20) {Data computed\\[-1pt]in the browser};
-  \node[output, minimum width=80pt] (tyo) at (234,-136) {object \texttt{.tyo}};
-  \draw[draw=subtle, line width=0.5556pt, rounded corners=3pt, fill=subtle!10!bg] (186,-44) rectangle (282,-118);
-  \node[fill=bg, draw=subtle, line width=0.5556pt, rounded corners=2pt, inner sep=2pt, font=\small] at (234,-44) {page \texttt{.html}};
-  \node[output, minimum width=80pt] (tys) at (234,-62) {scene \texttt{.tys}};
-  \node[output, minimum width=80pt] (tyd) at (234,-83) {data \texttt{.tyd}};
-  \node[output, minimum width=80pt, draw=rt, left color=rt!7!bg, right color=rt2!26!bg] (js) at (234,-104) {\texttt{tycho.js}};
-  \draw[flow] (export.east) -- (186,-78);
-  \draw[both] (catalog.east) -- (catalog.east -| tyo.west);
+  \begin{scope}[part=memory]
+    \node[output, draw=subtle, dashed, minimum width=96pt, font=\small] (mem) at (234,-20) {Data computed\\[-1pt]in the browser};
+  \end{scope}
+  \begin{scope}[part=tyo]
+    \node[output, minimum width=80pt] (tyo) at (234,-136) {object \texttt{.tyo}};
+  \end{scope}
+  \begin{scope}[part=page]
+    \draw[draw=subtle, line width=0.5556pt, rounded corners=3pt, fill=subtle!10!bg] (186,-44) rectangle (282,-118);
+    \node[fill=bg, draw=subtle, line width=0.5556pt, rounded corners=2pt, inner sep=2pt, font=\small] at (234,-44) {page \texttt{.html}};
+    \draw[flow] (export.east) -- (186,-78);
+  \end{scope}
+  \begin{scope}[part=tys]
+    \node[output, minimum width=80pt] (tys) at (234,-62) {scene \texttt{.tys}};
+  \end{scope}
+  \begin{scope}[part=tyd]
+    \node[output, minimum width=80pt] (tyd) at (234,-83) {data \texttt{.tyd}};
+  \end{scope}
+  \begin{scope}[part=runtime]
+    \node[output, minimum width=80pt, draw=rt, left color=rt!7!bg, right color=rt2!26!bg] (js) at (234,-104) {\texttt{tycho.js}};
+  \end{scope}
+  \begin{scope}[part=catalog]
+    \draw[both] (catalog.east) -- (catalog.east -| tyo.west);
+  \end{scope}
 
   % @beeson-group/tycho
-  \filldraw[rlane] (300,0) rectangle (504,-160);
-  \node[heading=rt] at (392,10) {Browser (\texttt{tycho.js})};
-  \node[rbox] (reader) at (392,-24) {Data loading\\[-1pt]{\footnotesize Check the scene and load}\\[-2pt]{\footnotesize the numerical arrays}};
-  \node[rbox] (eval) at (392,-78) {Motion calculation\\[-1pt]{\footnotesize Coordinate transformations}\\[-2pt]{\footnotesize and interpolation}};
-  \node[rbox] (elements) at (392,-136) {Interactive visualization\\[-1pt]{\footnotesize Plots, animations, and controls}};
-  \draw[flow] (reader) -- (eval);
-  \draw[flow] (eval) -- (elements);
-  \draw[flow] (elements.east) -- (484,-136) -- node[note, rotate=90, below] {User interaction} (484,-78) -- (eval.east);
-  \draw[flow] (mem.east) -- (mem.east -| reader.west);
-  \draw[flow] (282,-83) -- (292,-83) |- (reader.west |- 0,-34);
-  \draw[flow] (elements.west) -- node[note, below, pos=0.63] {save} (tyo.east);
+  \begin{scope}[part=browser]
+    \filldraw[rlane] (300,0) rectangle (504,-160);
+    \node[heading=rt] at (392,10) {Browser (\texttt{tycho.js})};
+    \node[rbox] (reader) at (392,-24) {Data loading\\[-1pt]{\footnotesize Check the scene and load}\\[-2pt]{\footnotesize the numerical arrays}};
+    \draw[flow] (282,-83) -- (292,-83) |- (reader.west |- 0,-34);
+  \end{scope}
+  \begin{scope}[part=motion]
+    \node[rbox] (eval) at (392,-78) {Motion calculation\\[-1pt]{\footnotesize Coordinate transformations}\\[-2pt]{\footnotesize and interpolation}};
+    \draw[flow] (reader) -- (eval);
+  \end{scope}
+  \begin{scope}[part=view]
+    \node[rbox] (elements) at (392,-136) {Interactive visualization\\[-1pt]{\footnotesize Plots, animations, and controls}};
+    \draw[flow] (eval) -- (elements);
+  \end{scope}
+  \begin{scope}[part=interaction]
+    \draw[flow] (elements.east) -- (484,-136) -- node[note, rotate=90, below] {User interaction} (484,-78) -- (eval.east);
+  \end{scope}
+  \begin{scope}[part=memory]
+    \draw[flow] (mem.east) -- (mem.east -| reader.west);
+  \end{scope}
+  \begin{scope}[part=tyo]
+    \draw[flow] (elements.west) -- node[note, below, pos=0.63] {save} (tyo.east);
+  \end{scope}
 
   % contract
-  \node[output] (spec) at (238,-178) {Shared scene validation rules};
-  \draw[flow, dashed] (spec.west) -- (84,-178) -- (84,-160);
-  \draw[flow, dashed] (spec.east) -- (399,-178) -- (399,-160);
+  \begin{scope}[part=rules]
+    \node[output] (spec) at (238,-178) {Shared scene validation rules};
+    \draw[flow, dashed] (spec.west) -- (84,-178) -- (84,-160);
+    \draw[flow, dashed] (spec.east) -- (399,-178) -- (399,-160);
+  \end{scope}
 \end{tikzpicture}

@@ -166,3 +166,7 @@ html[data-theme="light"] { --yellow: #8f6a00; }
 .reveal .slides section .figure-box.cr3bp-frame.cr3bp-big { left: 740px; top: 120px; width: 1100px; height: 860px; }
 .reveal .slides section.figure.viewer-slide .plate { padding: 175px 110px 78px; }
 .reveal .slides section.figure #ephemeris iframe { display: block; width: 100%; height: 100%; max-width: none; max-height: none; border: 0; }
+
+/* a listing with the class stepwise is shown group by group, as it is written: the lines after the lit group of
+   a step are hidden until their own step, in place of the 35 percent of the theme for every line that is not lit */
+.reveal pre.stepwise code.hljs.has-highlights tr.highlight-line ~ tr:not(.highlight-line) { opacity: 0; }

@@ -10,16 +10,28 @@
   };
   document.addEventListener('DOMContentLoaded', typesetLabels);
   document.querySelector('.reveal')?.addEventListener('pdf-ready', typesetLabels);
+  // the scenes of a slide, in the slide and in the frame of the ephemeris
+  const scenesOf = slide => [...slide?.querySelectorAll('tycho-viewer, iframe') ?? []].map(el => el.localName === 'iframe' ? el.contentDocument?.querySelector('tycho-viewer') : el).filter(Boolean);
+  // a viewer without kiosk or autoplay is paused until Play is clicked, and a click on stage is one more
+  // thing to forget. the clock of a scene is thus started once its slide is shown and its arrays are read
+  function startClocks(slide) {
+    if (Reveal.isPrintView()) return;
+    for (const viewer of scenesOf(slide)) {
+      const start = () => {
+        if (Reveal.getCurrentSlide() !== slide) return;
+        if ((viewer.state ?? null) === null) setTimeout(start, 50);
+        else viewer.play();
+      };
+      start();
+    }
+  }
   function showEphemeris({ currentSlide, previousSlide }) {
-    for (const viewer of previousSlide?.querySelectorAll('tycho-viewer') ?? []) viewer.pause();
+    for (const viewer of scenesOf(previousSlide)) viewer.pause();
+    startClocks(currentSlide);
     const ephemeris = document.getElementById('ephemeris');
     if (!ephemeris) return;
     const slide = ephemeris.closest('section');
-    if (slide === previousSlide) {
-      const frame = ephemeris.querySelector('iframe');
-      frame?.contentDocument?.querySelector('tycho-viewer')?.pause();
-      frame?.blur();
-    }
+    if (slide === previousSlide) ephemeris.querySelector('iframe')?.blur();
     if (ephemeris.firstElementChild || (slide !== currentSlide && slide.previousElementSibling !== currentSlide && !Reveal.isPrintView())) return;
     const frame = document.createElement('iframe');
     frame.title = 'Solar system ephemeris';
@@ -29,6 +41,7 @@
       if (!viewer) return;
       const theme = () => viewer.setAttribute('theme', document.documentElement.dataset.theme);
       theme();
+      startClocks(slide);
       document.addEventListener('beeson:theme', theme);
       inner.addEventListener('keydown', event => {
         if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

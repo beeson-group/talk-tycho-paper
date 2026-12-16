@@ -1,10 +1,9 @@
-% the group's tool chain: pydylan with the DyLAN layers, a machine-learning branch below it, TyCHO
-% from pytycho up through the data and scene containers to the tycho runtime, tycho.talk with its
-% outputs, and tycho.observer below it. the parts ac, dc, d, ml, tycho, inputs, talk, outputs,
-% observer, and focus are the steps, in this order. coordinates are in pt, and the bottom right is
-% left empty for the QR code of the slide. reset cm keeps the coordinates from being scaled to the
-% box, since the boxes are sized by their text: a figure that does not fit its box is then shown
-% smaller as a whole
+% the group's tool chain, as in the figure of the ecosystem in the report: pydylan with the DyLAN layers, a
+% machine-learning branch below it, TyCHO from pytycho up through the data and scene containers to the npm
+% package of the runtime, tycho.talk with its outputs, and tycho.observer below it. the parts ac, dc, d, ml,
+% tycho, inputs, talk, outputs, observer, and focus are the steps, in this order. coordinates are in pt.
+% reset cm keeps the coordinates from being scaled to the box, since the boxes are sized by their text: a
+% figure that does not fit its box is then shown smaller as a whole
 \begin{tikzpicture}[
     reset cm,
     x=1pt, y=1pt,
@@ -19,6 +18,7 @@
     flow/.style={->, >=stealth, line width=0.8333pt, draw=subtle},
     link/.style={line width=0.8333pt, draw=subtle},
     note/.style={font=\footnotesize, text=subtle, align=center},
+    wasm/.style={line width=1.1pt, draw=subtle, dash pattern=on 0.1pt off 2pt, line cap=round},
   ]
 
   % the turbo colormap of the catalog page of TyCHO and its tints, with the colors darkened on the light background
@@ -45,7 +45,7 @@
   % pydylan: the DyLAN layers in C++, each a step of its own, and the Python layer
   \begin{scope}
     \filldraw[lane=blue] (0,0) rectangle (112,-130);
-    \node[heading=blue] at (56,16) {pydylan\\[-2pt]{\footnotesize\mdseries trajectory optimization}};
+    \node[heading=blue] at (56,10) {pydylan\\[-2pt]{\footnotesize\mdseries trajectory optimization}};
     \filldraw[group=blue] (5,-7) rectangle (107,-95);
     \node[grouptitle=blue] at (56,-8) {DyLAN};
     \begin{scope}[part=ac]\node[box=blue, minimum width=92pt] at (56,-31) {AC: propagation};\end{scope}
@@ -61,14 +61,28 @@
     \draw[flow] (76,-159) -- (76,-130);
   \end{scope}
 
-  % TyCHO: pytycho writes the data and the scene, which the tycho runtime reads, from the bottom up.
-  % other optimization software and the agent skill, a later step, feed pytycho from below the lane
+  % TyCHO: pytycho writes the data and the scene, which the runtime, the npm package @beeson-group/tycho, reads,
+  % from the bottom up
   \begin{scope}[part=tycho]
     \filldraw[lane=accent] (146,0) rectangle (288,-130);
-    \node[heading=accent] at (217,16) {TyCHO\\[-2pt]{\footnotesize\mdseries interactive visualizations}};
-    \node[box=accent, minimum width=126pt] (runtime) at (217,-16) {tycho runtime};
-    \node[box=accent, minimum width=56pt] (data) at (183,-65) {data \texttt{.tyd}};
-    \node[box=accent, minimum width=56pt] (scene) at (251,-65) {scene \texttt{.tys}};
+    \node[heading=accent] at (217,10) {TyCHO\\[-2pt]{\footnotesize\mdseries interactive visualizations}};
+  \end{scope}
+
+  % DyLAN compiled to WebAssembly is run in tycho.observer. the dotted link is a part of the step observer, and it
+  % is written here since it passes behind the box of the runtime
+  \begin{scope}[part=observer]
+    \draw[wasm] (102,-31) -- (129,-31);
+    \draw[wasm] (102,-55) -- (129,-55);
+    \draw[wasm] (102,-79) -- (129,-79);
+    \draw[wasm] (129,-79) -- (129,-21) -- (296,-21) |- (315,-159);
+    \draw[flow, dash pattern=on 0pt off 10pt] (310,-159) -- (318,-159);
+    \node[note, font=\footnotesize\ttfamily, anchor=south] at (129,-14) {WASM};
+  \end{scope}
+
+  \begin{scope}[part=tycho]
+    \node[box=accent, minimum width=126pt] (runtime) at (217,-16) {@beeson-group/tycho};
+    \node[output, minimum width=56pt] (data) at (183,-65) {data \texttt{.tyd}};
+    \node[output, minimum width=56pt] (scene) at (251,-65) {scene \texttt{.tys}};
     \node[box=accent, minimum width=126pt] (pytycho) at (217,-114) {pytycho};
     \draw[link] (pytycho.north) -- (217,-90);
     \draw[flow] (217,-90) -| (data.south);
@@ -78,6 +92,8 @@
     \draw[flow] (217,-40) -- (runtime.south);
     \draw[flow] (python.east) -- node[note, above, pos=0.47] {NumPy\\arrays} (pytycho.west);
   \end{scope}
+
+  % other optimization software and the agent skill feed pytycho from below the lane
   \begin{scope}[part=inputs]
     \node[note, anchor=north] (other) at (178,-150) {alternative trajectory\\optimization software};
     \draw[flow, dashed] (other.north) -- (178,-123);
@@ -85,22 +101,21 @@
     \draw[flow, dashed] (skill.north) -- (258,-123);
   \end{scope}
 
-  % tycho.talk: what a deck in the browser editor is made of, and the files it is exported as
+  % tycho.talk: what a deck in the browser editor is made of
   \begin{scope}[part=talk]
     \filldraw[lane=violet] (318,0) rectangle (428,-76);
-    \node[heading=violet] at (373,16) {tycho.talk\\[-2pt]{\footnotesize\mdseries HTML presentations}};
-
+    \node[heading=violet] at (373,10) {tycho.talk\\[-2pt]{\footnotesize\mdseries HTML decks}};
     \node[box=violet, minimum width=100pt] at (373,-15) {\LaTeX{} equations};
     \node[box=violet, minimum width=100pt] at (373,-38) {Ti\emph{k}Z figures};
     \node[box=violet, minimum width=100pt] at (373,-61) {PowerPoint UI};
-    \draw[flow] (runtime.east) -- node[note, above, pos=0.6, font=\footnotesize\ttfamily] {HTML\\file} (318,-16);
+    \draw[flow] (280,-11) -- node[note, above, pos=0.6, font=\footnotesize\ttfamily] {HTML\\file} (318,-11);
   \end{scope}
 
   % the files a deck is exported as, a later step
   \begin{scope}[part=outputs]
-    \node[output] (html) at (476,-61) {HTML};
-    \node[output] (pptx) at (476,-38) {PPTX};
-    \node[output] (pdf) at (476,-15) {PDF};
+    \node[output] (html) at (476,-61) {\texttt{.html}};
+    \node[output] (pptx) at (476,-38) {\texttt{.pptx}};
+    \node[output] (pdf) at (476,-15) {\texttt{.pdf}};
     \draw[link] (428,-38) -- (448,-38);
     \draw[link] (448,-61) -- (448,-15);
     \draw[flow] (448,-61) -- (html.west);
@@ -108,29 +123,34 @@
     \draw[flow] (448,-15) -- (pdf.west);
   \end{scope}
 
-  % tycho.observer: the tools of the site, in which the tycho runtime is run with DyLAN compiled to WebAssembly.
+  % tycho.observer: the tools of the site, the object files they exchange, and the catalog and ephemeris pages.
   % the lane is shaded in the turbo colormap from blue at its top to red at its bottom. its dashed border is a
   % shaded ring, with the gaps between the dashes painted over in the background color
   \begin{scope}[part=observer]
-    \shade[shading=turbo, rounded corners=5pt] (318,-121) rectangle (428,-197);
-    \shade[shading=turbotint, rounded corners=4.44pt] (318.56,-121.56) rectangle (427.44,-196.44);
-    \draw[draw=bg, line width=1.4pt, rounded corners=5pt, dash pattern=on 3pt off 3pt, dash phase=3pt] (318,-121) rectangle (428,-197);
-    \node[heading=turbo1] at (373,-111) {tycho.observer\\[-2pt]{\footnotesize\mdseries frontend astrodynamics}};
-    \node[box=turbo1, minimum width=100pt] at (373,-136) {propagate};
-    \node[box=turbo2, minimum width=100pt] at (373,-159) {continue};
-    \node[box=turbo3, minimum width=100pt] at (373,-182) {optimize};
-    \draw[link] (102,-31) -- (129,-31);
-    \draw[link] (102,-55) -- (129,-55);
-    \draw[link] (102,-79) -- (129,-79);
-    \draw[link] (129,-79) -- (129,-16);
-    \draw[flow] (129,-16) -- (runtime.west);
-    \node[note, font=\footnotesize\ttfamily, anchor=south] at (129,-14) {WASM};
-    \draw[flow] (303,-16) |- (318,-159);
+    \shade[shading=turbo, rounded corners=5pt] (318,-121) rectangle (502,-197);
+    \shade[shading=turbotint, rounded corners=4.44pt] (318.56,-121.56) rectangle (501.44,-196.44);
+    \draw[draw=bg, line width=1.4pt, rounded corners=5pt, dash pattern=on 3pt off 3pt, dash phase=3pt] (318,-121) rectangle (502,-197);
+    \node[heading=turbo1] at (410,-111) {tycho.observer\\[-2pt]{\footnotesize\mdseries frontend astrodynamics}};
+    \node[box=turbo1, minimum width=54pt] (prop) at (348,-136) {propagate};
+    \node[box=turbo2, minimum width=54pt] (cont) at (348,-159) {continue};
+    \node[box=turbo3, minimum width=54pt] (opt) at (348,-182) {optimize};
+    \node[output, minimum width=40pt, align=center, inner sep=2pt] (tyo) at (413,-159) {object\\[-2pt]\texttt{.tyo}};
+    \node[box=k3, minimum width=52pt] (cat) at (472,-145) {catalog};
+    \node[box=k6, minimum width=52pt] (eph) at (472,-173) {ephemeris};
+    \draw[link] (385,-136) -- (385,-182);
+    \draw[flow] (385,-136) -- (prop.east);
+    \draw[flow] (385,-159) -- (cont.east);
+    \draw[flow] (385,-182) -- (opt.east);
+    \draw[flow] (385,-159) -- (tyo.west);
+    \draw[flow] (441,-159) -- (tyo.east);
+    \draw[link] (441,-145) -- (441,-173);
+    \draw[flow] (441,-145) -- (cat.west);
+    \draw[flow] (441,-173) -- (eph.west);
   \end{scope}
 
   % the last step: everything but tycho.observer is veiled, since the site of tycho.observer is shown next
   \begin{scope}[part=focus]
     \fill[bg, opacity=0.62, even odd rule] (current bounding box.north west) rectangle (current bounding box.south east)
-      [rounded corners=6pt] (312,-90) rectangle (434,-197);
+      [rounded corners=6pt] (312,-90) rectangle (508,-197);
   \end{scope}
 \end{tikzpicture}
