@@ -38,11 +38,11 @@ try {
 
 <section class="narrow">
   <h2>Background</h2>
-  <p class="fragment" data-fragment-index="7" data-keep="11" style="width: 595px">We design trajectories in the Earth–Moon system.</p>
+  <p class="fragment" data-fragment-index="7" data-keep="11" style="width: 595px">Our group is involved in cislunar mission design:</p>
   <ul style="width: 572px">
-    <li class="fragment" data-fragment-index="8">How can we save fuel?</li>
-    <li class="fragment" data-fragment-index="9" data-cr3bp-stage="manifolds">Follow paths to and from <span class="tone-accent">periodic orbits</span>.</li>
-    <li class="fragment" data-fragment-index="10">Find them first in a <span class="tone-blue">simplified model</span>.</li>
+    <li class="fragment" data-fragment-index="8">Rich dynamics</li>
+    <li class="fragment" data-fragment-index="9" data-cr3bp-stage="manifolds"><span class="tone-accent">Dynamical structures</span> shadow trajectories</li>
+    <li class="fragment" data-fragment-index="10">These emanate from low-fidelity <span class="tone-blue">models</span></li>
   </ul>
   <div class="r-stack">
     <div><span class="fragment" data-fragment-index="1" data-cr3bp-stage="units"></span><span class="fragment" data-fragment-index="2" data-cr3bp-stage="rotating"></span><span class="fragment" data-fragment-index="3" data-cr3bp-stage="body"></span><span class="fragment" data-fragment-index="4" data-cr3bp-stage="equilibria"></span><span class="fragment" data-fragment-index="5" data-cr3bp-stage="triangular"></span><span class="fragment" data-fragment-index="6" data-cr3bp-stage="integral"></span><span class="fragment" data-fragment-index="7" data-cr3bp-stage="hill"></span>
@@ -79,9 +79,9 @@ try {
 <section>
   <h2>Why TyCHO</h2>
   <ul>
-    <li class="fragment" data-fragment-index="1">Suppose we show a video of a trajectory in a frame rotating with the Moon.</li>
-    <li class="fragment" data-fragment-index="2">Someone asks to see the motion in an inertial frame. Did we prepare a second video?</li>
-    <li class="fragment" data-fragment-index="3">With one <span class="tone-blue">HTML</span> file, we can <span class="tone-accent">switch frames</span> during the talk, even offline.</li>
+    <li class="fragment" data-fragment-index="1">Existing libraries have low-level APIs (<code>plotly</code>), only noninteractive outputs (<code>manim</code>), or both (<code>matplotlib</code>).</li>
+    <li class="fragment" data-fragment-index="2">Single-file<span class="tone-blue"> HTML</span> pages can be opened on most desktop and mobile devices.</li>
+    <li class="fragment" data-fragment-index="3">With <code>pytycho</code>, the user can inspect the motion, change the frame of reference, and edit model parameters in <span class="tone-accent">real time</span>.</li>
   </ul>
   <p class="fragment" data-fragment-index="4" style="width: 1586px; translate: 0px 32px">In the agentic era, there is <u>no</u> excuse for poor data visualization.</p>
   <figure class="figure-box fragment" data-fragment-index="3" style="translate: 152px 162px">
@@ -198,8 +198,8 @@ scene.write_html("loop.html")</code></pre>
     <ul style="width: 504px">
       <li class="fragment" data-fragment-index="1"><span class="tone-blue">Public</span> site on GitHub Pages</li>
       <li class="fragment" data-fragment-index="2"><strong>Catalog</strong>: 831,937 orbits in 7 systems</li>
-      <li class="fragment" data-fragment-index="3"><strong>Ephemeris</strong>: positions of 25 bodies and 5 spacecraft, 1972 to 2062</li>
-      <li class="fragment" data-fragment-index="4"><span class="tone-red">Private</span> tools: optimize trajectories with DyLAN in the browser</li>
+      <li class="fragment" data-fragment-index="3"><strong>Ephemeris</strong>: 25 bodies and 5 spacecraft, real data, 1972 to 2062</li>
+      <li class="fragment" data-fragment-index="4"><span class="tone-red">Private</span> site: DyLAN in WebAssembly, served over Tailscale</li>
     </ul>
   </div>
   <div class="r-stack">
@@ -217,10 +217,10 @@ scene.write_html("loop.html")</code></pre>
   <div class="text-column">
     <h2><a href="https://tycho.talk">tycho.talk</a></h2>
     <ul style="width: 588px">
-      <li class="fragment" data-fragment-index="1">Interact with a TyCHO page during a talk</li>
+      <li class="fragment" data-fragment-index="1">HTML interactive slides, embed TyCHO pages!</li>
       <li class="fragment" data-fragment-index="2"><span class="tone-violet">LaTeX</span> equations, theorems, citations, TikZ</li>
-      <li class="fragment" data-fragment-index="3">Edit together in real time or with an agent from the <span class="tone-blue">command line</span></li>
-      <li class="fragment" data-fragment-index="4">Track changes with Git and publish on GitHub Pages</li>
+      <li class="fragment" data-fragment-index="3">Real-time collaborative editing, <span class="tone-blue">CLI</span> for agents</li>
+      <li class="fragment" data-fragment-index="4">Git integration, GitHub pages deployments</li>
     </ul>
   </div>
   <div class="r-stack">
