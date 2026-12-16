@@ -110,10 +110,11 @@ try {
 </section>
 
 <section class="wide">
-  <h2>What do we need to share?</h2>
+  <h2>Three file formats</h2>
   <ul>
-    <li class="small">One trajectory, two views: store the positions once (<code>.tyd</code>) and specify both views (<code>.tys</code>).</li>
-    <li class="small">To share a periodic orbit (<code>.tyo</code>), send the model, mass ratio, initial state, and period.</li>
+    <li class="small"><code>.tyd</code> (data): binary arrays of numerical samples, with optional lossless compression.</li>
+    <li class="small"><code>.tys</code> (scene): frames of reference, plots and controls in JSON, independent of the samples.</li>
+    <li class="small"><code>.tyo</code> (object): a JSON description from which to reproduce an object, e.g. a periodic orbit.</li>
   </ul>
   <div class="tikz" data-figure="architecture" style="width: 1612px; height: 587px; translate: 34px 0px"></div>
   <aside class="notes">Owner: Jack. Figure 2 of the report. We can send the entire interactive page as one HTML file. By contrast, our colleague can reproduce the Earth–Moon orbit in Listing 1 from 216 characters by integrating for one period.</aside>
@@ -145,18 +146,12 @@ scene.write_html("loop.html")</code></pre>
   <aside class="notes">Owner: Nina. Listing 2 of the report. We need Python 3.10 or later and NumPy, but not Node.js. We define one panel, display it twice, and use the same clock for both views.</aside>
 </section>
 
-<section class="figure">
+<section class="figure viewer-slide">
   <h2>One motion, two frames</h2>
-  <div class="plate" style="translate: 0px -6px"><tycho-viewer theme="dark">
+  <div class="plate"><tycho-viewer theme="dark">
 <script type="application/octet-stream" data-tycho="scene" data-encoding="base64">eyJmb3JtYXQiOiJ0eWNoby1zY2VuZSIsInZlcnNpb24iOiIwLjYiLCJnZW5lcmF0b3IiOiJweXR5Y2hvIDAuNS4wIiwidGl0bGUiOiJhIHJvdGF0aW5nIGxvb3AiLCJmcmFtZXMiOnsicm90YXRpbmciOnsiYXhlcyI6WyJ4IiwieSIsInoiXX0sImluZXJ0aWFsIjp7InBhcmVudCI6InJvdGF0aW5nIiwicm90YXRpb24iOnsiYXhpcyI6InoiLCJhbmdsZSI6eyJjaGFubmVsIjoiYW5nbGUifX19fSwidHJhamVjdG9yeV9zZXRzIjp7Imxvb3AiOnsiZnJhbWUiOiJyb3RhdGluZyIsInRyYWplY3RvcmllcyI6MSwib2Zmc2V0cyI6Imxvb3Avb2Zmc2V0cyIsInBvc2l0aW9ucyI6Imxvb3AvcG9zaXRpb25zIiwiY2hhbm5lbHMiOnsiYW5nbGUiOnsiYXJyYXkiOiJsb29wL2NoYW5uZWxzL2FuZ2xlIn19LCJwZXJpb2RpYyI6dHJ1ZX19LCJpbnB1dHMiOnsiZnJhbWUiOnsia2luZCI6ImNob2ljZSIsInZhbHVlcyI6WyJyb3RhdGluZyIsImluZXJ0aWFsIl0sImRlZmF1bHQiOiJyb3RhdGluZyIsInNjb3BlIjoicGVyX3BhbmVsIn19LCJjbG9jayI6eyJtb2RlIjoiZnJhY3Rpb24iLCJjaGFubmVscyI6WyJhbmdsZSIsIkBpbmRleCJdLCJmcmFtZV9jb3VudCI6MjAwfSwicGFuZWxzIjp7Im1haW4iOnsiZnJhbWUiOnsiaW5wdXQiOiJmcmFtZSJ9LCJyZWZlcmVuY2UiOnsic2V0cyI6eyJzZXQiOiJsb29wIn0sIm1lbWJlciI6eyJpbmRleCI6MH19LCJsYXllcnMiOlt7ImtpbmQiOiJ0cmFqZWN0b3JpZXMiLCJzZXRzIjp7InNldCI6Imxvb3AifSwibWVtYmVycyI6ImFsbCIsInJldmVhbCI6Im5vbmUifSx7ImtpbmQiOiJ0cmFqZWN0b3JpZXMiLCJzZXRzIjp7InNldCI6Imxvb3AifSwibWVtYmVycyI6eyJpbmRleCI6MH0sInJldmVhbCI6InRyYWlsIiwidHJhaWwiOnsiZnJhY3Rpb24iOjAuM30sImhlYWQiOnRydWUsIndpZHRoIjoyLjB9LHsia2luZCI6ImF4ZXMifV19fSwiY29udHJvbHMiOlt7ImtpbmQiOiJ0YWJzIiwiaW5wdXQiOiJmcmFtZSIsImxhYmVsIjoiZnJhbWUifSx7ImtpbmQiOiJwbGF5YmFjayJ9XSwiaW5pdGlhbCI6eyJpbnB1dHMiOnt9LCJjbG9jayI6eyJjaGFubmVsIjoiYW5nbGUifSwicGFuZWxzIjp7InAxIjp7InBhbmVsIjoibWFpbiIsImlucHV0cyI6eyJmcmFtZSI6InJvdGF0aW5nIn19LCJwMiI6eyJwYW5lbCI6Im1haW4iLCJpbnB1dHMiOnsiZnJhbWUiOiJpbmVydGlhbCJ9fX0sImxheW91dCI6eyJraW5kIjoic3BsaXQiLCJkaXIiOiJyb3ciLCJyYXRpbyI6MC41LCJhIjp7ImtpbmQiOiJwYW5lbCIsImlkIjoicDEifSwiYiI6eyJraW5kIjoicGFuZWwiLCJpZCI6InAyIn19fX0=</script>
 <script type="application/octet-stream" data-tycho="data" data-encoding="base64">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</script>
 </tycho-viewer></div>
-  <p style="width: 1720px; translate: 120px -223px" class="small"><span class="tone-text">Pause the animation to compare the positions at the same instant.<br>Switch frames in either panel without changing the other.</span></p>
-  <div class="foot">Initially, we use the rotating frame on the left and the inertial frame on the right.</div>
-  <p style="width: 1720px; translate: 120px -223px" class="small"><span class="tone-text">Pause the animation to compare the positions at the same instant.<br>Switch frames in either panel without changing the other.</span></p>
-  <div class="foot">Initially, we use the rotating frame on the left and the inertial frame on the right.</div>
-  <p style="width: 1720px; translate: 120px -223px" class="small"><span class="tone-text">Pause the animation to compare the positions at the same instant.<br>Switch frames in either panel without changing the other.</span></p>
-  <div class="foot">Initially, we use the rotating frame on the left and the inertial frame on the right.</div>
   <aside class="notes">Owner: Nina.</aside>
 </section>
 
@@ -179,20 +174,18 @@ scene.write_html("loop.html")</code></pre>
 
 <section class="wide">
   <h2>Filtering periodic orbits in the browser</h2>
-  <p>In <code>tycho.observer</code>, we want to update the plot and table as the user moves a slider, without generating a new HTML page.</p>
-  <p>We use one TyCHO slider each for the period, Jacobi constant, and stability.</p>
-  <pre><code class="language-javascript">const rows = ['period', 'jacobi', 'stability'].map((parameter) =&gt; {
-  const bars = Array.from({ length: BINS }, () =&gt; el('i'));
-  const slider = el(
-    'tycho-slider',
-    { range: '', name: parameter, oninput: (event) =&gt; ranged(parameter, event.detail) },
-    el('div', { class: 'bins', slot: 'above', 'aria-hidden': 'true' }, bars),
-  );
-  slider.chars = FILTER_CHARS;
-  ui.filters[parameter] = { slider, bars };
-  return slider;
-});</code></pre>
-  <div class="foot">From the Periodic orbit catalog, <code>observer/catalog/page.js</code> (Listing 3 of the report).</div>
+  <p>In the periodic orbit catalog, we filter orbits by period, Jacobi constant and stability directly in the browser.</p>
+  <pre><code class="language-javascript">const rows = ['period', 'jacobi', 'stability'].map((parameter) =&gt;
+  el('tycho-slider', {
+    range: '', name: parameter,
+    oninput: (event) =&gt; ranged(parameter, event.detail),
+  })
+);</code></pre>
+  <ul>
+    <li>As the user moves a slider, we read both bounds from <code>event.detail</code>.</li>
+    <li>We update the table and pass the filtered data to the viewer with <code>loadArrays</code>.</li>
+  </ul>
+  <div class="foot">Adapted from <code>observer/catalog/page.js</code>, Listing 3 of the report.</div>
   <aside class="notes">Owner: Nina. We use the sliders and viewer independently of Python. When the user changes a range, we filter the orbits in the browser and pass the updated data to the viewer with loadArrays.</aside>
 </section>
 
@@ -217,6 +210,12 @@ scene.write_html("loop.html")</code></pre>
   <aside class="notes">Owner: Claudio.</aside>
 </section>
 
+<section class="figure viewer-slide">
+  <h2>Solar system ephemeris</h2>
+  <div class="plate" id="ephemeris"></div>
+  <aside class="notes">Owner: Claudio.</aside>
+</section>
+
 <section class="split">
   <div class="text-column">
     <h2><a href="https://tycho.talk">tycho.talk</a></h2>
@@ -238,162 +237,36 @@ scene.write_html("loop.html")</code></pre>
   <aside class="notes">Owner: Claudio.</aside>
 </section>
 
-<section>
+<section class="wide">
   <h2>Development and release</h2>
-  <ul style="width: 1680px; translate: 0px 79px">
-    <li>At a given time, do we get the same position in Python and in the browser?</li>
-    <li>We compare both results with the same expected values in 673 tests across 31 scenes.</li>
-    <li>We also check that we reject 197 invalid scenes for the same reasons.</li>
-    <li>We test on Ubuntu and macOS before publishing the Python package on PyPI and the browser library on npm.</li>
+  <ul>
+    <li><strong>Numerical agreement.</strong> We compare positions computed in Python and TypeScript against the same reference values in 673 cases across 31 scenes.</li>
+    <li><strong>Validation.</strong> Both implementations must reject the same 197 invalid scenes for the same reasons.</li>
+    <li><strong>Continuous integration.</strong> We test on Ubuntu and macOS, with Python versions from 3.10 to 3.15.</li>
+    <li><strong>Release.</strong> We publish <code>pytycho</code> on PyPI and <code>@beeson-group/tycho</code> on npm without storing access tokens.</li>
   </ul>
   <aside class="notes">Owner: Nina.</aside>
 </section>
 
-<section>
+<section class="wide">
   <h2>Instructions for coding agents</h2>
-  <ul style="width: 1566px">
-    <li>What must still work after a change?
-      <ul>
-        <li>In <code>AGENTS.md</code> we require that pages work offline and on phones.</li>
-      </ul>
-    </li>
-    <li>How do we check a change?
-      <ul>
-        <li>Run the tests, check the types, and try the controls in a browser.</li>
-      </ul>
-    </li>
-    <li>Who can approve a merge?
-      <ul>
-        <li>If an administrator did not start the run, we require approval from one.</li>
-      </ul>
-    </li>
-    <li>How do we keep the documentation consistent?
-      <ul>
-        <li>Use the same terms in the code, examples, and documentation.</li>
-      </ul>
-    </li>
-    <li>What do we mean by a panel?
-      <ul>
-        <li>In our example, we defined one panel and displayed it twice.</li>
-      </ul>
-    </li>
-    <li>What must still work after a change?
-      <ul>
-        <li>In <code>AGENTS.md</code> we require that pages work offline and on phones.</li>
-      </ul>
-    </li>
-    <li>How do we check a change?
-      <ul>
-        <li>Run the tests, check the types, and try the controls in a browser.</li>
-      </ul>
-    </li>
-    <li>Who can approve a merge?
-      <ul>
-        <li>If an administrator did not start the run, we require approval from one.</li>
-      </ul>
-    </li>
-    <li>How do we keep the documentation consistent?
-      <ul>
-        <li>Use the same terms in the code, examples, and documentation.</li>
-      </ul>
-    </li>
-    <li>What do we mean by a panel?
-      <ul>
-        <li>In our example, we defined one panel and displayed it twice.</li>
-      </ul>
-    </li>
-    <li>What must still work after a change?
-      <ul>
-        <li>In <code>AGENTS.md</code> we require that pages work offline and on phones.</li>
-      </ul>
-    </li>
-    <li>How do we check a change?
-      <ul>
-        <li>Run the tests, check the types, and try the controls in a browser.</li>
-      </ul>
-    </li>
-    <li>Who can approve a merge?
-      <ul>
-        <li>If an administrator did not start the run, we require approval from one.</li>
-      </ul>
-    </li>
-    <li>How do we keep the documentation consistent?
-      <ul>
-        <li>Use the same terms in the code, examples, and documentation.</li>
-      </ul>
-    </li>
-    <li>What do we mean by a panel?
-      <ul>
-        <li>In our example, we defined one panel and displayed it twice.</li>
-      </ul>
-    </li>
+  <p>In <code>AGENTS.md</code> we specify which properties of TyCHO an agent must preserve when modifying the code.</p>
+  <ul>
+    <li><strong>Offline use.</strong> Each exported HTML page must include the data and the JavaScript runtime.</li>
+    <li><strong>Layout stability.</strong> Changing a numerical value must not displace adjacent controls.</li>
+    <li><strong>Compatibility.</strong> We require the same functionality in Chrome, Firefox and Safari on desktops and phones.</li>
   </ul>
+  <p>If a change would violate one of these constraints, the agent must stop and ask for approval.</p>
   <aside class="notes">Owner: Jack.</aside>
 </section>
 
-<section>
-  <h2>How we check code written by agents</h2>
-  <ul style="width: 1680px; translate: 0px 80px">
-    <li>Make the code readable on its own
-      <ul>
-        <li>We use descriptive names and document public functions instead of commenting each step.</li>
-      </ul>
-    </li>
-    <li>Automated pull request review
-      <ul>
-        <li>We use <code>pr-agent</code> to review each proposed change before merging it.</li>
-      </ul>
-    </li>
-    <li>Independent checks
-      <ul>
-        <li>We ask a second model to review the code and test the interface with random sequences of actions.</li>
-      </ul>
-    </li>
-    <li>Security scan
-      <ul>
-        <li>Through Anthropic’s Cyber Verification Program, we used Claude Mythos 5.2 to look for vulnerabilities.</li>
-      </ul>
-    </li>
-    <li>Make the code readable on its own
-      <ul>
-        <li>We use descriptive names and document public functions instead of commenting each step.</li>
-      </ul>
-    </li>
-    <li>Automated pull request review
-      <ul>
-        <li>We use <code>pr-agent</code> to review each proposed change before merging it.</li>
-      </ul>
-    </li>
-    <li>Independent checks
-      <ul>
-        <li>We ask a second model to review the code and test the interface with random sequences of actions.</li>
-      </ul>
-    </li>
-    <li>Security scan
-      <ul>
-        <li>Through Anthropic’s Cyber Verification Program, we used Claude Mythos 5.2 to look for vulnerabilities.</li>
-      </ul>
-    </li>
-    <li>Make the code readable on its own
-      <ul>
-        <li>We use descriptive names and document public functions instead of commenting each step.</li>
-      </ul>
-    </li>
-    <li>Automated pull request review
-      <ul>
-        <li>We use <code>pr-agent</code> to review each proposed change before merging it.</li>
-      </ul>
-    </li>
-    <li>Independent checks
-      <ul>
-        <li>We ask a second model to review the code and test the interface with random sequences of actions.</li>
-      </ul>
-    </li>
-    <li>Security scan
-      <ul>
-        <li>Through Anthropic’s Cyber Verification Program, we used Claude Mythos 5.2 to look for vulnerabilities.</li>
-      </ul>
-    </li>
+<section class="wide">
+  <h2>Verification of agent-written code</h2>
+  <ul>
+    <li><strong>Local checks.</strong> Before submitting a change, the agent runs <code>pytest</code>, the TypeScript type checker and the tests for the modified code.</li>
+    <li><strong>Browser tests.</strong> To detect shifts in the layout, we compare the positions of controls before and after an interaction.</li>
+    <li><strong>Independent review.</strong> We ask a second model to check the implementation and use <code>pr-agent</code> to review pull requests.</li>
+    <li><strong>Reproducibility.</strong> With Bombadil we generate random sequences of user actions and replay those that led to a failure.</li>
   </ul>
   <aside class="notes">Owner: Jack.</aside>
 </section>
@@ -504,6 +377,7 @@ scene.write_html("loop.html")</code></pre>
 <script src="theme/beeson.js"></script>
 <script src="figures/cr3bp-manifolds.js"></script>
 <script src="media/cr3bp-frame.js"></script>
+<script src="media/ephemeris.js"></script>
 <script src="media/talk.js"></script>
 <script>Beeson.start({});</script>
 </body>
