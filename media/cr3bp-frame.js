@@ -670,10 +670,42 @@
       l.style.opacity = opacity.toFixed(3);
     }
 
+    spin(alpha) {
+      if (!this.rotor) {
+        const svg = this.root.ownerSVGElement;
+        this.rotor = svg.cloneNode(false);
+        Object.assign(this.rotor.style, {
+          position: 'absolute', inset: '0', willChange: 'transform',
+          transformOrigin: `${this.cx}px ${this.cy}px`,
+        });
+        const plane = this.root.cloneNode(false);
+        this.line.removeAttribute('transform');
+        this.rotatingAxes.removeAttribute('transform');
+        plane.append(this.g.rotating, this.g.masses);
+        this.rotor.append(plane);
+        svg.after(this.rotor);
+      }
+      this.rotor.style.transform = `rotate(${-alpha}rad)`;
+      this.place('m1', ...rot(alpha, -this.mu - 0.15, 0.1), 1);
+      this.place('m2', ...rot(alpha, 1 - this.mu + 0.12, 0.11), 1);
+      this.place('x', ...rot(alpha, AXIS + 0.09, 0), this.op.rotating);
+      this.place('y', ...rot(alpha, 0, AXIS + 0.09), this.op.rotating);
+    }
+
     render() {
       const mu = this.mu, op = this.op;
       const [psi] = this.psi();
       const alpha = this.phi - psi;
+      const steady = this.raf && this.view.kind === 'inertial' && this.stage <= STAGES.units &&
+        Math.abs(mu - this.muTarget()) < 1e-6 && Math.abs(this.zoom - 1) < 1e-6 && this.focus < 1e-6 &&
+        Object.keys(op).every(name => Math.abs(op[name] - this.opacityTarget(name)) < 0.0005);
+      if (this.rotor) {
+        if (steady) return this.spin(alpha);
+        this.g.coords.before(this.g.rotating);
+        this.g.body.after(this.g.masses);
+        this.rotor.remove();
+        this.rotor = null;
+      }
       // the view is scaled by s, in px per unit, and the barycenter is drawn at (ox, oy). as the view
       // zooms into the orbit, the point FOCUS is moved to the middle of the zone
       const s0 = this.unit * this.zoom, z = this.zoom * FOCUS_ZOOM ** this.focus, s = this.unit * z;
@@ -749,6 +781,7 @@
       }
       this.place('m', b[0], b[1] + 0.1, op.body);
       if (this.manifolds) this.draw(alpha);
+      if (steady) this.spin(alpha);
     }
 
     // the libration points and Hill's region, with the view scaled by s. the labels and the crosses of
